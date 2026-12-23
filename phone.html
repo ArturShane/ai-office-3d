@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подтверждение входа — AI-офис 3D</title>
+<style>
+  :root { --bg:#0c1218; --card:#141c26; --line:rgba(255,255,255,.12); --text:#e8eef6; --dim:#8fa3b5; --accent:#7c9a7a; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:radial-gradient(1200px 700px at 20% 0%, #16222e 0%, #0c1218 60%); color:var(--text);
+    font:15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .card { width:100%; max-width:390px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:26px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .brand { font-weight:700; letter-spacing:.12em; font-size:16px; margin-bottom:6px; }
+  .brand span { color:var(--accent); }
+  h1 { font:700 22px/1.2 Georgia, serif; margin:10px 0 8px; }
+  p { color:var(--dim); font-size:13px; line-height:1.55; margin:0 0 14px; }
+  label { display:block; font-size:11.5px; color:var(--dim); margin:12px 0 5px; }
+  input { width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line);
+    background:rgba(255,255,255,.05); color:var(--text); font-size:15px; outline:none; }
+  input:focus { border-color:rgba(124,154,122,.7); }
+  button { width:100%; margin-top:16px; padding:13px; border-radius:11px; border:none; cursor:pointer;
+    background:var(--accent); color:#0c120a; font-weight:700; font-size:14.5px; }
+  button:disabled { opacity:.5; cursor:default; }
+  button.faceid { display:flex; align-items:center; justify-content:center; gap:8px; }
+  button.faceid .fi { font-size:19px; line-height:1; }
+  button.ghost { background:transparent; border:1px solid rgba(255,255,255,.16); color:#b9c8da; margin-top:8px; }
+  .status { min-height:20px; font-size:12.5px; margin-top:12px; color:var(--dim); }
+  .ok { color:#9fd3a6; }
+  .err { color:#ff9c94; }
+  .code { font:700 30px/1 Consolas, monospace; letter-spacing:8px; text-align:center; color:#fff; margin:10px 0 0; }
+  .hint { font-size:11.5px; color:var(--dim); margin-top:14px; line-height:1.5; }
+  .who { text-align:center; padding:4px 0 2px; }
+  .who .avatar { font-size:44px; line-height:1; }
+  .who .name { font:600 16px/1.3 Georgia, serif; margin-top:6px; }
+  .who .phone { margin:6px 0 2px; color:var(--dim); font-size:13px; }
+  .badge { display:inline-flex; align-items:center; gap:6px; margin:10px 0 0; padding:5px 10px;
+    border-radius:999px; background:rgba(124,154,122,.12); border:1px solid rgba(124,154,122,.3);
+    font-size:11px; color:#a9c7a4; }
+</style>
+<link rel="stylesheet" href="/scrollbars.css">
+<link rel="stylesheet" href="/vendor/liquid-glass.css">
+<link rel="stylesheet" href="/liquid-glass-theme.css">
+</head>
+<body class="lg-page lg-phone">
+  <div class="card">
+    <div class="brand">AI-ОФИС <span>3D</span></div>
+    <h1 id="title">Подтверждение входа</h1>
+    <p id="subtitle">Подтвердите вход на компьютере — и офис откроется автоматически.</p>
+    <div id="stage"></div>
+    <div class="status" id="status"></div>
+    <div class="hint">Если вы не начинали вход — просто закройте страницу.</div>
+  </div>
+  <script src="phone.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "ai-office-3d-demo",
+  "private": false,
+  "version": "1.0.0",
+  "description": "AI-Офис 3D — демо-версия: виртуальная команда в 3D-офисе",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "web-push": "^4.0.0"
+  },
+  "scripts": {
+    "start": "node server.demo.js",
+    "demo": "node server.demo.js",
+    "start:beta": "node server.js"
+  }
+}

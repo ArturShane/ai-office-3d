@@ -1,0 +1,16 @@
+{
+  "name": "AI-Офис Guard — вход, заказы и статусы",
+  "short_name": "AI-Офис Guard",
+  "description": "Guard: сканирование QR для входа на ПК, подтверждение входа, статусы заказов, чаты и уведомления",
+  "lang": "ru",
+  "start_url": "./mobile.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

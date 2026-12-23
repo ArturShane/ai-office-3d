@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>AI-Офис Guard — вход, заказы и статусы</title>
+<meta name="theme-color" content="#07111f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI-Офис Guard">
+<link rel="manifest" href="/mobile.webmanifest">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root { --bg:#06100c; --card:#0d1b14; --line:rgba(255,255,255,.1); --dim:#9db6a8; --accent:#86b06a; --accent2:#a8d487; --blue:#6ab7ff; --warn:#ffd27a; --danger:#f3b7c5; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; min-height:100%; background: radial-gradient(900px 620px at 50% 0%, #12301f 0%, #06100c 62%); color:#eaf4ee; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap { max-width:460px; margin:0 auto; padding: calc(14px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom)); }
+  .top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .top img { width:42px; height:42px; border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,.4); }
+  .top .brand { font-size:15px; font-weight:700; letter-spacing:.06em; }
+  .top .brand span { color:var(--accent2); }
+  .top .sub { font-size:11px; color:var(--dim); margin-top:2px; }
+  .top .spacer { flex:1; }
+  .top button { width:auto; margin:0; padding:8px 11px; font-size:12px; }
+  .card { background:rgba(13,27,20,.93); border:1px solid rgba(134,176,106,.22); border-radius:18px; padding:14px; box-shadow:0 18px 50px rgba(0,0,0,.4); margin-bottom:10px; }
+  h2 { font-size:15px; margin:0 0 8px; }
+  p { margin:0 0 8px; color:var(--dim); font-size:12.5px; line-height:1.5; }
+  button { width:100%; border-radius:12px; border:1px solid transparent; font:inherit; font-size:14px; font-weight:600; padding:12px 14px; cursor:pointer; margin-top:8px; background:transparent; color:#eaf4ee; }
+  button:disabled { opacity:.5; }
+  .primary { background:linear-gradient(180deg,#a6d487,#82ad65); color:#0a130d; }
+  .ghost { border-color:rgba(255,255,255,.16); font-weight:500; }
+  .tiny { font-size:12px; padding:8px 10px; width:auto; margin:0; }
+  input, select, textarea { width:100%; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:11px; padding:11px 11px; color:#eaf4ee; font:inherit; font-size:13px; margin-top:7px; }
+  input::placeholder, textarea::placeholder { color:#6f8879; }
+  textarea { min-height:74px; resize:vertical; }
+  .seg { display:flex; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:3px; margin-bottom:10px; }
+  .seg button { margin:0; padding:10px; font-size:13px; border-radius:9px; }
+  .seg button.active { background:rgba(134,176,106,.22); color:#eaf4ee; }
+  .loginTabs { margin: 2px 0 12px; }
+  .loginTabs button { flex: 1 1 0; line-height: 1.2; }
+  .hint { font-size:11.5px; color:var(--dim); line-height:1.5; }
+  .msg { margin-top:8px; font-size:12.5px; border-radius:10px; padding:8px 10px; display:none; line-height:1.4; }
+  .msg.err { display:block; background:rgba(217,111,139,.12); border:1px solid rgba(217,111,139,.42); color:var(--danger); }
+  .msg.ok { display:block; background:rgba(134,176,106,.14); border:1px solid rgba(134,176,106,.5); color:#c9edb8; }
+  .msg.info { display:block; background:rgba(106,183,255,.1); border:1px solid rgba(106,183,255,.35); color:#cfe6ff; }
+  .hidden { display:none !important; }
+  .badge { display:inline-block; font-size:10.5px; padding:3px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.16); color:#dcebe1; background:rgba(255,255,255,.04); margin:2px 4px 2px 0; white-space:nowrap; }
+  .badge.st-new { color:#cfe6ff; border-color:rgba(106,183,255,.4); }
+  .badge.st-negotiation { color:#ffe2a8; border-color:rgba(255,210,122,.4); }
+  .badge.st-quote { color:#e5d4ff; border-color:rgba(181,140,255,.45); }
+  .badge.st-contract { color:#ffd0a8; border-color:rgba(255,160,90,.45); }
+  .badge.st-shipment { color:#c9edb8; border-color:rgba(134,176,106,.5); }
+  .badge.st-done { color:#b9f0c7; border-color:rgba(90,210,140,.55); background:rgba(90,210,140,.12); }
+  .badge.st-lost { color:#f3b7c5; border-color:rgba(217,111,139,.5); }
+  .order { border:1px solid var(--line); border-radius:14px; padding:11px 12px; margin-bottom:9px; background:rgba(255,255,255,.025); }
+  .order .num { font-size:11px; color:var(--dim); letter-spacing:.04em; }
+  .order .title { font-size:14px; font-weight:600; margin:3px 0 6px; line-height:1.35; }
+  .order .amt { font-size:14px; font-weight:700; color:#dff0e4; margin-top:6px; }
+  .order .meta { font-size:11.5px; color:var(--dim); margin-top:5px; line-height:1.45; }
+  .steps { display:flex; gap:4px; margin:8px 0 4px; }
+  .steps i { flex:1; height:4px; border-radius:3px; background:rgba(255,255,255,.1); }
+  .steps i.on { background:var(--accent); }
+  .steps i.cur { background:var(--accent2); box-shadow:0 0 8px rgba(168,212,135,.65); }
+  .items { font-size:11.5px; color:#cfe0d5; margin-top:6px; line-height:1.5; }
+  .rowItem { display:flex; gap:8px; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+  .rowItem:last-child { border-bottom:0; }
+  .rowItem .t { font-size:13px; font-weight:600; }
+  .rowItem .d { font-size:11px; color:var(--dim); margin-top:2px; }
+  .rowItem button { margin:0; }
+  .chatRow { cursor:pointer; }
+  .chatHead { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .chatHead button { margin:0; width:auto; }
+  .msgBubble { border:1px solid var(--line); border-radius:11px; padding:8px 10px; margin:6px 0; font-size:12.5px; line-height:1.45; background:rgba(255,255,255,.03); }
+  .msgBubble.out { background:rgba(134,176,106,.1); border-color:rgba(134,176,106,.3); }
+  .msgBubble .m { font-size:10.5px; color:var(--dim); margin-bottom:3px; }
+  .bottom { position:fixed; left:0; right:0; bottom:0; background:rgba(6,16,12,.96); border-top:1px solid rgba(255,255,255,.08); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); backdrop-filter:blur(12px); z-index:20; }
+  .bottom .inner { max-width:460px; margin:0 auto; display:flex; gap:4px; }
+  .bottom button { flex:1; margin:0; padding:8px 4px 7px; font-size:10.5px; font-weight:500; color:var(--dim); border-radius:12px; display:flex; flex-direction:column; align-items:center; gap:3px; }
+  .bottom button .ico { font-size:17px; line-height:1; }
+  .bottom button.active { color:#eaf4ee; background:rgba(134,176,106,.14); }
+  .bottom button .dot { position:absolute; transform:translate(16px,-4px); width:7px; height:7px; border-radius:50%; background:#ff7b8f; display:inline-block; }
+  .empty { text-align:center; color:var(--dim); font-size:12.5px; padding:22px 8px; line-height:1.5; }
+  .pushBox { border:1px dashed rgba(134,176,106,.35); background:rgba(134,176,106,.08); border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:11.5px; color:#d4e6da; line-height:1.5; }
+  .pushBox button { margin-top:7px; }
+  .toast { position:fixed; left:50%; bottom:96px; transform:translateX(-50%); background:#163123; border:1px solid rgba(134,176,106,.5); color:#eaf4ee; padding:9px 14px; border-radius:12px; font-size:12.5px; z-index:50; max-width:90%; text-align:center; }
+  .phoneRow { display:flex; gap:8px; align-items:center; }
+  .phoneRow select { width:118px; flex:0 0 118px; }
+  .phoneRow input { flex:1; min-width:0; }
+  .docOverlay { position:fixed; inset:0; z-index:100; background:#fff; display:flex; flex-direction:column; }
+  .docOverlay .bar { display:flex; gap:8px; align-items:center; padding: calc(8px + env(safe-area-inset-top)) 10px 8px; background:#0d1b14; color:#eaf4ee; border-bottom:1px solid rgba(255,255,255,.1); flex:0 0 auto; }
+  .docOverlay .bar button, .docOverlay .bar a { width:auto; margin:0; padding:8px 11px; font-size:12.5px; border-radius:10px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); color:#eaf4ee; text-decoration:none; white-space:nowrap; }
+  .docOverlay .bar .close { background:#a6d487; color:#0a130d; border-color:transparent; font-weight:600; }
+  .docOverlay .bar .title { flex:1; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#cfe0d5; }
+  .docOverlay iframe { flex:1 1 auto; width:100%; border:0; background:#fff; }
+</style>
+<link rel="stylesheet" href="/scrollbars.css">
+<link rel="stylesheet" href="/vendor/liquid-glass.css">
+<link rel="stylesheet" href="/liquid-glass-theme.css">
+</head>
+<body class="lg-page lg-mobile">
+<div class="wrap">
+  <div class="top">
+    <img src="/icon-192.png" alt="AI-Офис">
+    <div><div class="brand">AI-<span>GUARD</span></div><div class="sub" id="topSub">вход и подтверждение</div></div>
+    <div class="spacer"></div>
+    <button type="button" class="ghost hidden" id="pcQuickBtn">Вход на ПК</button>
+    <button type="button" class="ghost hidden" id="logoutBtn">Выйти</button>
+  </div>
+
+  <div id="loginScreen">
+    <div class="card">
+      <h2>Вход в AI-Офис Guard</h2>
+      <p>Вход для клиентов: заказы, документы, сообщения и уведомления. Сотрудникам на телефоне доступно только подтверждение входа на компьютер — вкладка «Подтверждение по QR».</p>
+      <div class="seg loginTabs" id="mobileAuthTabs" role="tablist" aria-label="Вход">
+        <button type="button" role="tab" data-mtab="login" class="active" aria-selected="true">Логин и пароль</button>
+        <button type="button" role="tab" data-mtab="guard" aria-selected="false">Подтверждение по QR</button>
+      </div>
+      <div id="mobileLoginPane">
+        <div id="clientLogin">
+          <div class="phoneRow">
+            <select id="clCountry" title="Код страны" autocomplete="off"></select>
+            <input id="clEmail" type="text" inputmode="email" autocomplete="username" placeholder="Email или телефон из заказа">
+          </div>
+          <div class="captcha-row mobile-captcha">
+            <div id="clCaptchaBox" class="captcha-box" aria-label="Код с картинки"></div>
+            <input id="clCaptcha" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Код с картинки">
+            <button type="button" class="btn tiny ghost" id="clCaptchaRefresh" title="Другая картинка" aria-label="Другая картинка">↻</button>
+          </div>
+          <button type="button" id="clSendCode" class="primary">Получить код входа</button>
+          <div id="clCodeWrap" class="hidden">
+            <input id="clCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Код из письма / сообщения">
+            <button type="button" id="clVerify" class="primary">Войти</button>
+          </div>
+          <div class="hint" id="clHint" style="margin-top:8px">Для телефона выберите код страны слева и введите номер; email можно вводить сразу. Код придёт на email или в Telegram (если привязан). При входе с компьютера код может показаться на экране.</div>
+        </div>
+      </div>
+      <div id="mobileGuardPane" class="hidden">
+        <p>Отсканируйте QR-код с экрана компьютера (раздел Guard) или введите 6 символов с экрана. Затем войдите логином и паролем сотрудника — это подтверждение входа на ПК, вход в мобильный офис при этом не выполняется.</p>
+        <div class="pcEntryRow">
+          <button type="button" id="pcScanOpen" class="primary">📷 Сканировать QR с экрана ПК</button>
+          <button type="button" id="pcGateOpen" class="ghost">💻 Ввести код с экрана ПК</button>
+        </div>
+        <div class="hint" style="margin-top:8px">QR-код входа показан на экране компьютера в разделе Guard. Подтверждение на ПК доступно сотруднику по его логину и паролю.</div>
+      </div>
+      <div class="msg" id="loginMsg"></div>
+      <div class="hint" style="margin-top:10px">Установка на iPhone: откройте эту страницу в <b>Safari</b> → «Поделиться» → «На экран „Домой“». Уведомления о статусах работают в установленном приложении (iOS 16.4+) или через Telegram-бота.</div>
+    </div>
+  </div>
+
+  <div id="clientApp" class="hidden"><div id="clientBody"></div></div>
+</div>
+<div class="bottom hidden" id="bottomNav"><div class="inner" id="navInner"></div></div>
+
+<div id="pcGate" class="pcGate hidden" role="dialog" aria-modal="true" aria-label="Вход на компьютер">
+  <div class="pcGate-card">
+    <div class="pcGate-head">
+      <span class="pcGate-ico" aria-hidden="true"></span>
+      <div class="pcGate-title">Вход на компьютер</div>
+      <button type="button" class="pcGate-close" id="pcGateClose" aria-label="Закрыть">×</button>
+    </div>
+    <div id="pcGateBody"></div>
+  </div>
+</div>
+
+<div id="qrScan" class="qrScan hidden" role="dialog" aria-modal="true" aria-label="Сканировать QR">
+  <div class="qrScan-top">
+    <button type="button" id="qrScanClose" class="ghost">← Назад</button>
+    <div class="qrScan-title">Сканировать QR с экрана ПК</div>
+  </div>
+  <div class="qrScan-frame">
+    <video id="qrVideo" playsinline muted></video>
+    <div class="qrScan-corners" aria-hidden="true"></div>
+  </div>
+  <div class="qrScan-hint" id="qrScanHint">Наведите камеру на QR-код входа на компьютере</div>
+  <canvas id="qrScanCanvas" class="hidden"></canvas>
+</div>
+
+<div id="docOverlay" class="docOverlay hidden">
+  <div class="bar">
+    <button type="button" class="close" id="docClose">← Закрыть</button>
+    <div class="title" id="docTitle">Документ</div>
+    <a id="docNewTab" href="#" target="_blank" rel="noopener">↗</a>
+  </div>
+  <iframe id="docFrame" title="Документ" src="about:blank"></iframe>
+</div>
+
+<script src="/jsqr.min.js"></script>
+<script src="/mobile.js"></script>
+</body>
+</html>
