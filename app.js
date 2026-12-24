@@ -726,6 +726,7 @@
 
   // --------------------------------------------------------- кабинет тим-лида
   (function leadCabin() {
+    return; // публичная демо-версия: тим-лида и его кабинета нет
     const X0 = 0.35, X1 = 2.0, Z0 = -5.86, Z1 = -3.9;
     const CX = (X0 + X1) / 2;
     const W = X1 - X0;
@@ -2048,6 +2049,8 @@
     cabinet.position.set(12.4, 0.28, lz - 1.1);
     cabinet.userData.media = lvl;
     parent.add(cabinet);
+    // тумба под ТВ тоже препятствие: иначе агенты заходят/застревают на ней
+    ob(12.4, lz - 1.1, 0.34, 1.14, lvl);
     const consoleBox = box(0.42, 0.1, 0.32, mat(0x1B1F22, 0.5));
     consoleBox.position.set(12.35, 0.6, lz - 0.7);
     consoleBox.userData.media = lvl;
@@ -3699,6 +3702,32 @@
                 });
                 if (window.__stuckLog.length > 200) window.__stuckLog.shift();
               } catch (e) {}
+              // Если сотрудник стоит внутри препятствия или застрял несколько раз —
+              // выталкиваем его на ближайшую свободную клетку и строим маршрут заново.
+              if (this.stuckEvents >= 3 || blockedAt(this.root.position.x, this.root.position.z, this.level)) {
+                navGridFor(this.level);
+                const freeCell = nearestFree(navIndex(this.root.position.x, this.root.position.z), this.level);
+                if (freeCell >= 0) {
+                  this.root.position.x = NAV.x0 + ((freeCell % NAV_W) + 0.5) * NAV.cell;
+                  this.root.position.z = NAV.z0 + (((freeCell / NAV_W) | 0) + 0.5) * NAV.cell;
+                }
+                this.stuckEvents = 0;
+                if (this.lastTarget) {
+                  const rebuiltAfterFree = findPath(this.root.position.x, this.root.position.z, this.lastTarget.x, this.lastTarget.z, this.level);
+                  if (rebuiltAfterFree && rebuiltAfterFree.length) {
+                    this.route = rebuiltAfterFree;
+                    this.state = 'walk';
+                    return;
+                  }
+                }
+                this.route = [];
+                this.state = 'act';
+                this.timer = 0.2;
+                this.onArrive = null;
+                this.next = () => decide(this);
+                this.setStatus('думает');
+                return;
+              }
               // 1) пробуем обойти: перескакиваем к следующей точке маршрута
               if (this.route && this.route.length > 1) {
                 this.route.shift();
@@ -3869,6 +3898,7 @@
   }
 
   function spawnTeam(n, withLead, zoneIndex) {
+    withLead = false; // публичная демо-версия: тим-лид отключён
     const zi = typeof zoneIndex === 'number' ? zoneIndex : activeZone;
     activeZone = zi;
     clearTeam();
