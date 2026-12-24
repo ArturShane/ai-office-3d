@@ -478,11 +478,15 @@
       if (el.dataset.ruAl !== undefined) el.setAttribute('aria-label', el.dataset.ruAl);
     }
   }
+  var applying = false;
   function startObs() {
     if (observer || !document.body) return;
     observer = new MutationObserver(function () {
-      if (timer) return;
-      timer = setTimeout(function () { timer = null; if (enabled) applyAll(); }, 80);
+      // Переводим сразу в microtask, до отрисовки кадра — иначе динамически
+      // обновляемые строки (например, счётчики агентов) успевают мигнуть по-русски.
+      if (!enabled || applying) return;
+      applying = true;
+      try { applyAll(); } finally { applying = false; }
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
