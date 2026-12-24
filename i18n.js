@@ -317,6 +317,79 @@
     "Приглашение — необязательный способ регистрации. Администратор создаёт персональную ссылку-приглашение; она действует ограниченное время и используется один раз. Не передавайте ссылку посторонним; при утечке сообщите администратору для отзыва.": "An invitation is an optional registration method. A personal invitation link is created; it is valid for a limited time and can be used once. Do not share the link; if it leaks, report it so it can be revoked.",
     "Сервис использует технические cookie и localStorage для хранения сессии, выбранной темы и настроек офиса. Аналитические cookie помогают понимать, какие функции востребованы. Отключить cookie можно в настройках браузера, но часть функций станет недоступна.": "The service uses technical cookies and localStorage to store the session, chosen theme and office settings. Analytics cookies help understand which features are in demand. Cookies can be disabled in browser settings, but some features will become unavailable.",
     "Пароли хранятся в виде хешей, доступ к данным ограничен ролями, служебные файлы базы не отдаются через веб-сервер. При инциденте доступ блокируется, пользователи уведомляются в течение 72 часов, проводится разбор причин. Резервные копии хранятся отдельно от рабочей базы.": "Passwords are stored as hashes, data access is restricted by roles, and database service files are not served over the web server. In case of an incident, access is blocked, users are notified within 72 hours, and the causes are investigated. Backups are stored separately from the production database."
+,
+
+    "Лиза Т.": "Liza T.",
+    "Павел Т.": "Pavel T.",
+    "Ольга Т.": "Olga T.",
+    "👩‍🔬 Лиза Т.": "👩‍🔬 Liza T.",
+    "👨‍💼 Павел Т.": "👨‍💼 Pavel T.",
+    "👩‍💼 Ольга Т.": "👩‍💼 Olga T.",
+    "Основной офис": "Main office",
+    "гуляет": "walking",
+    "гуляет по офису": "walking around the office",
+    "наливает чай": "pouring tea",
+    "спорит о архитектуре": "arguing about architecture",
+    "идёт за кофе": "getting coffee",
+    "архитектура и технические решения": "architecture and technical decisions",
+    "Задач пока нет. Поставьте первую — агенты возьмут её в работу.": "No tasks yet. Set the first one — agents will pick it up.",
+    "Память пока пуста — она заполнится после выполненных задач.": "Memory is empty — it will fill up after completed tasks.",
+    "Автоматизаций пока нет. Создайте первую — например, ежедневный дайджест.": "No automations yet. Create the first one — for example, a daily digest.",
+    "Пока нет готовых отчётов. Дайте задание — и он появится здесь.": "No finished reports yet. Give a task — it will appear here.",
+    "Найти отчёт по названию или заданию…": "Search reports by title or task…",
+    "Торговля": "Sales",
+    "Клиенты, сделки и товары — продажи в одном месте": "Clients, deals and products — sales in one place",
+    "＋ Клиент": "＋ Client",
+    "＋ Сделка": "＋ Deal",
+    "＋ Товар": "＋ Product",
+    "⇪ Импорт / Экспорт": "⇪ Import / Export",
+    "Сделки": "Deals",
+    "Клиенты": "Clients",
+    "Товары": "Products",
+    "Сделок пока нет. Нажмите «＋ Сделка», чтобы создать первый заказ.": "No deals yet. Click “＋ Deal” to create the first order.",
+    "Клиентов пока нет. Нажмите «＋ Клиент».": "No clients yet. Click “＋ Client”.",
+    "Товаров пока нет. Нажмите «＋ Товар», чтобы добавить номенклатуру.": "No products yet. Click “＋ Product” to add an item.",
+    "Все сообщения от клиентов — в одном окне. Привяжите их к клиенту и сделке.": "All client messages in one window. Link them to a client and a deal.",
+    "Сообщений пока нет. Подключите Telegram-бота или добавьте письмо вручную / через вебхук.": "No messages yet. Connect a Telegram bot or add a letter manually / via webhook.",
+    "Выберите сообщение слева": "Select a message on the left",
+    "КП, счета, договоры и накладные — по данным клиента и сделки": "Quotes, invoices, contracts and delivery notes — based on client and deal data",
+    "＋ Создать документ": "＋ Create document",
+    "Реквизиты компании": "Company details",
+    "Документов пока нет. Нажмите «＋ Создать документ» — КП, счёт, договор или накладная соберутся из сделки автоматически.": "No documents yet. Click “＋ Create document” — a quote, invoice, contract or delivery note will be generated from the deal automatically.",
+    "Роль: пользователь": "Role: user",
+    "Демо-версия: 1 офис, до 3 агентов, без тим-лида.": "Demo version: 1 office, up to 3 agents, no team lead.",
+    "Сервер работает, но ключ не задан.": "The server is running, but no API key is set.",
+    "2FA выключена. Включите, чтобы защитить вход по паролю.": "2FA is off. Enable it to protect password sign-in.",
+    "Не подключён. Нажмите «Открыть Telegram-бота» — привязка произойдёт автоматически после Start.": "Not connected. Click “Open Telegram bot” — linking happens automatically after Start.",
+    "Новый отдел": "New department",
+    "Удалить офис": "Delete office",
+    "Нужен API-ключ": "API key required",
+    "Свернуть панель": "Collapse panel",
+    "Закрыть": "Close",
+    "Сменить планировку этажа": "Change floor layout",
+    "Настроить агентов": "Configure agents",
+    "Озвучивать ответы агентов": "Speak agent replies",
+    "Голосовое сообщение": "Voice message",
+    "Написать сообщение...": "Write a message...",
+    "Как к вам обращаться": "Your name",
+    "Например, продакт-менеджер": "e.g. product manager",
+    "Свой цвет": "Custom color",
+    "Ваши пожелания и идеи…": "Your wishes and ideas…",
+    "Например: конкурентный анализ": "e.g. competitor analysis",
+    "Например: сравнить цены 5 конкурентов и сделать вывод": "e.g. compare prices of 5 competitors and draw a conclusion",
+    "Например: Маркетолог Алиса": "e.g. Marketing Alice",
+    "Например: проверяй факты, сравнивай конкурентов, пиши кратко": "e.g. check facts, compare competitors, write briefly",
+    "Например: утренний дайджест": "e.g. morning digest",
+    "Например: собрать новости отрасли": "e.g. collect industry news",
+    "Например: краткий дайджест на 10 строк": "e.g. a short 10-line digest",
+    "Поиск по клиентам, сделкам, товарам…": "Search clients, deals, products…",
+    "Показать чаты ответственного": "Show chats of the assignee"
+,
+
+    "Загружаем CRM…": "Loading CRM…",
+    "думает": "thinking",
+    "идёт к стеллажу": "heading to the shelf",
+    "идёт поговорить": "going to talk"
 
   };
   var PREFIX = [['Качество: ', 'Quality: '], ['Сезон: ', 'Season: '], ['Следовать за экраном: ', 'Follow screen: '],
@@ -324,6 +397,14 @@
   var SMALL = { 'высокое': 'high', 'среднее': 'medium', 'низкое': 'low', 'лето': 'summer', 'осень': 'autumn', 'зима': 'winter', 'вкл': 'on', 'выкл': 'off' };
   var enabled = false, observer = null, timer = null;
 
+  var PATTERNS = [
+    [/^Клиентов: (\d+) · сделок: (\d+) · сумма сделок: (.+)$/, function (m) { return 'Clients: ' + m[1] + ' · deals: ' + m[2] + ' · total: ' + m[3]; }],
+    [/^Всего документов: (\d+) · реквизиты: (не заполнены|заполнены)$/, function (m) { return 'Total documents: ' + m[1] + ' · details: ' + (m[2] === 'не заполнены' ? 'not filled' : 'filled'); }],
+    [/^Роль: (владелец|админ|пользователь|гость) · (.*)$/, function (m) { var r = { 'владелец': 'owner', 'админ': 'admin', 'пользователь': 'user', 'гость': 'guest' }[m[1]] || m[1]; return 'Role: ' + r + ' · ' + m[2]; }],
+    [/^Основной офис · (\d+) агент(?:а|ов)?$/, function (m) { return 'Main office · ' + m[1] + ' agents'; }],
+    [/^(.+?) · Основной офис$/, function (m) { return tr(m[1]) + ' · Main office'; }],
+    [/^Привет\. Я (.+?) — (.+?)\. Чем помочь\?$/, function (m) { return 'Hi, I am ' + tr(m[1]) + ' — ' + tr(m[2]) + '. How can I help?'; }]
+  ];
   function tr(s) {
     if (!s) return s;
     var t = String(s).trim();
@@ -334,6 +415,10 @@
         var rest = t.slice(PREFIX[i][0].length).trim();
         return s.replace(t, PREFIX[i][1] + (SMALL[rest] || rest));
       }
+    }
+    for (var j = 0; j < PATTERNS.length; j++) {
+      var mm = t.match(PATTERNS[j][0]);
+      if (mm) return s.replace(t, PATTERNS[j][1](mm));
     }
     return s;
   }
