@@ -2643,7 +2643,7 @@
 
   // ------------------------------------------------- v27: Q&A, статусы, киоск, качество, TTS
   const CITY_CAPTIONS = {
-    overview: 'Город целиком: 10 офисов-башен, у каждой — до 8 агентов и свой тим-лид',
+    overview: 'Город: ваш офис-башня',
     embankment: 'Набережная: вода, пена и отражения башен и фонарей',
     park: 'Парк: цветы, скамейки, газоны и дорожки',
     east: 'Восточная сторона: башни, дороги и огни машин',
@@ -2881,15 +2881,22 @@
     const logoInp = document.getElementById('logoInput');
     if (logoInp) logoInp.addEventListener('change', handleLogoFile);
     const lb = document.getElementById('langBtn');
-    if (lb) {
+    const lbAuth = document.getElementById('langBtnAuth');
+    function syncLangButtons() {
+      [lb, lbAuth].forEach(function (b) { if (b) b.textContent = enLang ? 'RU' : 'EN'; });
+    }
+    if (lb || lbAuth) {
       try { enLang = localStorage.getItem('airoom.lang') === 'en'; } catch (e) { enLang = false; }
-      lb.textContent = enLang ? 'RU' : 'EN';
-      lb.addEventListener('click', function () {
-        enLang = !enLang;
-        try { localStorage.setItem('airoom.lang', enLang ? 'en' : 'ru'); } catch (e) { /* ignore */ }
-        lb.textContent = enLang ? 'RU' : 'EN';
-        if (window.AI_I18N) AI_I18N.setLang(enLang ? 'en' : 'ru');
-        toast(enLang ? 'Language: English (partial)' : 'Язык: русский');
+      syncLangButtons();
+      [lb, lbAuth].forEach(function (b) {
+        if (!b) return;
+        b.addEventListener('click', function () {
+          enLang = !enLang;
+          try { localStorage.setItem('airoom.lang', enLang ? 'en' : 'ru'); } catch (e) { /* ignore */ }
+          syncLangButtons();
+          if (window.AI_I18N) AI_I18N.setLang(enLang ? 'en' : 'ru');
+          try { toast(enLang ? 'Language: English' : 'Язык: русский'); } catch (e) { /* ignore */ }
+        });
       });
     }
     const wb = document.getElementById('watchPcBtn');
@@ -3007,7 +3014,7 @@
     try {
       setView('city');
       if (window.AIRoomCity && AIRoomCity.setViewPreset) AIRoomCity.setViewPreset('overview');
-      say('1/5 · Город: 10 офисов-башен, в каждом до 8 агентов и свой тим-лид');
+      say('1/5 · Город: ваш офис-башня');
       await wait(5000); if (!alive()) return;
       const office = offices.find(function (o) { return o.id === 'tw_copper'; }) || offices[1] || offices[0];
       say('2/5 · Входим в офис «' + (office ? office.name : 'Меркурий') + '» — подлёт камеры и лифт');
@@ -4208,8 +4215,8 @@
     const plan = currentPlan();
     const steps = [
       { sel: '#panel', title: 'Это ваш AI-офис', text: 'Слева — команда: агенты, их активность и чаты. Нажмите на сотрудника или на его компьютер, чтобы открыть чат или посмотреть, чем он занят.' },
-      { sel: '.tabs-menu .menu-group[data-group="team"] .menu-main', title: 'Команда и задачи', text: 'В меню «Команда» — сотрудники, задачи и отчёты. Опишите задачу тим-лиду или выберите агента — он выполнит её по шагам.' },
-      { sel: '.tabs-menu .menu-group[data-group="sales"] .menu-main', title: 'Продажи и клиенты', text: plan.beta ? 'CRM, входящие и документы. В бете база чистая — здесь будут только ваши клиенты, заказы и сообщения.' : 'CRM, входящие сообщения и документы. Все обращения клиентов из Telegram, чата на сайте и почты попадают сюда.' },
+      { sel: '.tabs-menu .menu-group[data-group="team"] .menu-main', title: 'Команда и задачи', text: 'В меню «Команда» — сотрудники, задачи и отчёты. Опишите задачу — агенты выполнят её по шагам.' },
+      { sel: '.tabs-menu .menu-group[data-group="sales"] .menu-main', title: 'Продажи и клиенты', text: plan.beta ? 'CRM, входящие и документы. В демо-версии база чистая — здесь будут только ваши клиенты, заказы и сообщения.' : 'CRM, входящие сообщения и документы. Все обращения клиентов из Telegram, чата на сайте и почты попадают сюда.' },
       { sel: '#controls', title: 'Управление офисом', text: 'Переключайте комнаты, ставьте паузу, включайте подписи и меняйте дизайн. Нажмите на экран компьютера в 3D — откроется окно агента.' },
       { sel: '.tabs-menu .menu-group[data-group="account"] .menu-main', title: 'Кабинет, Telegram и обратная связь', text: 'В профиле — Telegram Guard, размер команды, а также «Обратная связь»: напишите, что ещё хотелось бы видеть в проекте.' },
       { sel: '', title: plan.beta ? (plan.trialEndsAt ? 'Пробный доступ — 3 дня' : 'Демо-доступ') : 'Полный доступ владельца', text: plan.beta ? (plan.trialEndsAt ? 'Вам доступны до 3 агентов, один офис, Telegram Guard и все основные функции. Через 3 дня после регистрации пробный доступ закроется.' : 'Вам доступны до 3 агентов, один офис, Telegram Guard и все основные функции.') : 'У вас полная версия: 8 агентов, все офисы, тим-лид, Telegram Guard и админ-панель в «Кабинет → Админ».' }

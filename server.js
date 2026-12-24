@@ -321,12 +321,12 @@ function ensurePhoneUser(phone, name) {
     phone: p,
     name: (name || 'Гость ' + p.slice(-4)).slice(0, 40),
     pass: null,
-    role: users.length === 0 ? 'owner' : 'user',
-    plan: users.length === 0 ? 'scale' : 'beta',
+    role: (!DEMO_MODE && users.length === 0) ? 'owner' : 'user',
+    plan: (!DEMO_MODE && users.length === 0) ? 'scale' : 'beta',
     createdAt: Date.now(),
     lastSeen: Date.now(),
     country: 'RU',
-    limits: Object.assign({}, users.length === 0 ? OWNER_LIMITS : BETA_LIMITS),
+    limits: Object.assign({}, (!DEMO_MODE && users.length === 0) ? OWNER_LIMITS : BETA_LIMITS),
     token: makeToken()
   };
   applyBetaDefaults(user);
@@ -491,9 +491,14 @@ function applyBetaDefaults(u) {
   return u;
 }
 
+if (DEMO_MODE) {
+  let demoDemoted = false;
+  users.forEach(function (u) { if (u && (u.role === 'owner' || u.role === 'admin')) { u.role = 'user'; demoDemoted = true; } });
+  if (demoDemoted) { try { saveUsers(); } catch (e) { /* ignore */ } }
+}
 let betaMigrationChanged = false;
 users.forEach(function (u) {
-  if (u && u.role !== 'owner') {
+  if (u && (DEMO_MODE || u.role !== 'owner')) {
     const before = JSON.stringify([u.plan, u.limits, u.trialEndsAt]);
     applyBetaDefaults(u);
     if (JSON.stringify([u.plan, u.limits, u.trialEndsAt]) !== before) betaMigrationChanged = true;
@@ -3030,7 +3035,7 @@ async function handleApi(req, res, url) {
       if (!invite) return sendJson(res, 403, { error: 'Приглашение недействительно или уже использовано' });
     }
 
-    const isFirstOwner = users.length === 0 && (isLocalRequest(req) || (process.env.OWNER_EMAIL && email === String(process.env.OWNER_EMAIL).toLowerCase()));
+    const isFirstOwner = !DEMO_MODE && users.length === 0 && (isLocalRequest(req) || (process.env.OWNER_EMAIL && email === String(process.env.OWNER_EMAIL).toLowerCase()));
     // Один пробный период на устройство/IP. Повторная открытая регистрация с того же
     // устройства не даёт новый trial; владелец может выдать приглашение.
     const trialFp = trialFingerprint(req);
@@ -3045,7 +3050,7 @@ async function handleApi(req, res, url) {
       if (!emailOk) return sendJson(res, 400, { error: 'Регистрация по телефону доступна только по приглашению владельца.' });
       if (!String(process.env.RESEND_API_KEY || '').trim()) return sendJson(res, 503, { error: 'Открытая регистрация временно недоступна: не настроена почта. Попросите владельца отправить приглашение.' });
     }
-    const userRole = isFirstOwner ? 'owner' : (invite && invite.role === 'admin' ? 'admin' : 'user');
+    const userRole = DEMO_MODE ? 'user' : (isFirstOwner ? 'owner' : (invite && invite.role === 'admin' ? 'admin' : 'user'));
     const user = {
       uid: makeUid(),
       email: emailOk ? email : '',

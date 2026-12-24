@@ -2254,8 +2254,12 @@
     g.add(hit);
     hitMeshes.push(hit);
 
-    const labTitle = bName ? bName : ((it.icon || '') + ' ' + (it.name || 'Офис'));
-    const labSub = bName ? String(it.name || 'офис') : ((it.size || 0) + ' агентов');
+    let labTitle = bName ? bName : ((it.icon || '') + ' ' + (it.name || 'Офис'));
+    let labSub = bName ? String(it.name || 'офис') : ((it.size || 0) + ' агентов');
+    if (window.AI_I18N && AI_I18N.getLang && AI_I18N.getLang() === 'en') {
+      labTitle = AI_I18N.t(labTitle);
+      labSub = bName ? AI_I18N.t(labSub) : ((it.size || 0) + ' agents');
+    }
     const lab = labelSprite(labTitle, labSub, '#9fd4ff');
     lab.scale.set(9.2, 2.88, 1);
     lab.position.set(res.lx, res.top + 2.3, res.lz);
@@ -2853,7 +2857,9 @@
     // ===== квартал: офисные башни темы, достопримечательности (без офисов), доп. офисы
     const isHomeLike = (theme === 'home' || theme === 'russia');
     const themeOffices = THEME_OFFICE_SLOTS[theme] || THEME_OFFICE_SLOTS.home;
+    const demoOneTower = n <= 1;
     themeOffices.forEach(function (slot, i) {
+      if (demoOneTower && i > 0) return;
       const office = (i < OFFICE_SLOTS && i < n) ? data[i] : null;
       const res = slot.fn(slot.x, slot.z);
       if (office) {
@@ -2861,10 +2867,10 @@
         addOffice(res, office, slot.x, slot.z, slot.name || '');
       }
     });
-    if (isHomeLike) {
+    if (isHomeLike && !demoOneTower) {
       // декор-башни домашнего города (слоты 12..15)
       for (let i = OFFICE_SLOTS; i < SLOTS.length; i++) { try { SLOTS[i].fn(SLOTS[i].x, SLOTS[i].z); } catch (e) { /* ignore */ } }
-    } else {
+    } else if (!isHomeLike) {
       // достопримечательности: без офиса, без людей и без клика — только подпись
       (THEME_LANDMARKS[theme] || []).forEach(function (lm) {
         try {
